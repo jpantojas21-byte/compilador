@@ -1,0 +1,24 @@
+# Correctas
+INSERT estudiante Juan 2025-12345;
+INSERT curso Compiladores SIS305;
+SHOW estudiante Juan;
+SHOW curso SIS305;
+
+# Semánticos
+INSERT estudiante Maria 202A-54321;       # Error: código de estudiante inválido
+INSERT estudiante Pedro 2025-12A45;       # Error: código de estudiante inválido
+INSERT estudiante Ana2025-12345;          # Error: nombre inválido
+INSERT curso BasesDeDatos MATH01;         # Error: código de curso inválido
+SHOW estudiante Jose123;                  # Error: nombre inválido
+SHOW curso MAT01;                         # Error: código de curso inválido
+
+# Sintácticos
+INSERT estudiante Juan;                   # Error: formato inválido en INSERT estudiante
+INSERT curso Redes;                       # Error: formato inválido en INSERT curso
+SHOW estudiante;                          # Error: formato inválido en SHOW estudiante
+SHOW curso;                               # Error: formato inválido en SHOW curso
+INSERT estudiante Juan 2025-12345         # Error: falta ';' al final
+
+# Léxicos
+MOSTRAR curso SIS305;                     # Error: instrucción desconocida
+INSERT animal Gato 2025-11111;            # Error: entidad desconocida
